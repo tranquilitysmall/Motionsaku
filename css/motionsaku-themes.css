@@ -1,0 +1,174 @@
+/* Variabel tema. --bg latar, --card panel, --pri aksen, --on teks di atas aksen, --r radius, --bw tebal garis, --sh bayangan */
+:root {
+  --bg: #f4f5fb;
+  --card: #fff;
+  --ink: #181a2a;
+  --mute: #626880;
+  --line: #dde0ee;
+  --pri: #4f46e5;
+  --on: #fff;
+  --r: 14px;
+  --bw: 1px;
+  --sh: 0 4px 16px #1d1e4a14;
+  --font: system-ui, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #0f1019;
+  --card: #1a1c29;
+  --ink: #eef0fa;
+  --mute: #9da2bb;
+  --line: #30334a;
+  --pri: #7c74ff;
+  --sh: 0 6px 20px #0006;
+  color-scheme: dark;
+}
+[data-theme="glass"] {
+  --bg: #2b2a6b;
+  --bgi: linear-gradient(135deg, #1b2a6b, #6b2f8f 50%, #0f7c8c) fixed;
+  --card: #ffffff1f;
+  --solid: #35336fee;
+  --ink: #fff;
+  --mute: #dcdcf5;
+  --line: #ffffff55;
+  --pri: #8fe3ff;
+  --on: #0b1b33;
+  --r: 22px;
+  --sh: inset 0 1px 0 #fff6, 0 10px 30px #0004;
+  --blur: blur(18px) saturate(160%);
+  color-scheme: dark;
+}
+[data-theme="brutal"] {
+  --bg: #fdf3c7;
+  --card: #fff;
+  --ink: #000;
+  --mute: #333;
+  --line: #000;
+  --pri: #ff6b9d;
+  --on: #000;
+  --r: 6px;
+  --bw: 3px;
+  --sh: 5px 5px 0 #000;
+  --font: "Arial Black", system-ui, sans-serif;
+}
+[data-theme="clay"] {
+  --bg: #ffe8ef;
+  --card: #fff7f9;
+  --ink: #4a2c4d;
+  --mute: #85627f;
+  --line: transparent;
+  --pri: #9b7bff;
+  --r: 28px;
+  --sh:
+    inset -5px -6px 12px #c88ba833, inset 5px 5px 10px #fff,
+    0 12px 22px #c8598a33;
+  --font: "Trebuchet MS", system-ui, sans-serif;
+}
+[data-theme="swiss"] {
+  --bg: #fff;
+  --card: #fff;
+  --ink: #111;
+  --mute: #555;
+  --line: #111;
+  --pri: #e3001b;
+  --r: 0px;
+  --sh: none;
+  --round: 0;
+  --font: Helvetica, Arial, sans-serif;
+}
+[data-theme="cyber"] {
+  --bg: #07040f;
+  --bgi: linear-gradient(#ff2bd614 1px, transparent 1px) 0 0/100% 28px, #07040f;
+  --card: #120b22;
+  --ink: #d9fbff;
+  --mute: #8fc7d6;
+  --line: #00f0ff;
+  --pri: #ff2bd6;
+  --on: #10001a;
+  --r: 4px;
+  --sh: 0 0 12px #00f0ff66, inset 0 0 8px #00f0ff22;
+  --font: Consolas, monospace;
+  color-scheme: dark;
+}
+[data-theme="win95"] {
+  --bg: #008080;
+  --card: #c0c0c0;
+  --ink: #000;
+  --mute: #222;
+  --line: #808080;
+  --pri: #000080;
+  --r: 0px;
+  --bw: 0px;
+  --round: 0;
+  --sh: inset -2px -2px 0 #404040, inset 2px 2px 0 #fff;
+  --font: "MS Sans Serif", Tahoma, sans-serif;
+}
+[data-theme="win95"] :is(h1, h2, .hint) {
+  color: #fff;
+}
+[data-theme="win95"] dialog :is(h1, h2, .hint) {
+  color: #000;
+}
+[data-theme="onebit"] {
+  --bg: #fff;
+  --card: #fff;
+  --ink: #000;
+  --mute: #000;
+  --line: #000;
+  --pri: #000;
+  --r: 0px;
+  --bw: 2px;
+  --round: 0;
+  --sh: 3px 3px 0 #000;
+  --font: "Courier New", monospace;
+}
+[data-theme="onebit"] body {
+  background-image: radial-gradient(#000 0.7px, transparent 0.8px);
+  background-size: 5px 5px;
+}
+[data-theme="onebit"] :is(h1, h2, .hint) {
+  background: #fff;
+  width: fit-content;
+  padding: 0 6px;
+}
+[data-theme="onebit"] :is(img, .thumb) {
+  filter: grayscale(1) contrast(1.6);
+}
+[data-theme="paper"] {
+  --bg: #e9dcc3;
+  --card: #fffaf0;
+  --ink: #3d2e22;
+  --mute: #7a6652;
+  --line: #fffaf0;
+  --pri: #c8553d;
+  --r: 10px 22px 12px 18px;
+  --sh: 0 2px 0 #d8c6a5, 0 5px 0 #c4ae8a, 0 12px 18px #5b432833;
+  --font: Georgia, serif;
+}
+[data-theme="sketch"] {
+  --bg: #fbfaf6;
+  --card: #fffefb;
+  --ink: #24242a;
+  --mute: #5d5d66;
+  --line: #24242a;
+  --pri: #2f6fed;
+  --r: 255px 18px 225px 18px/18px 225px 18px 255px;
+  --bw: 2px;
+  --sh: 3px 4px 0 #24242a22;
+  --font: "Comic Sans MS", "Segoe Print", "Bradley Hand", cursive;
+}
+[data-theme="vapor"] {
+  --bg: #2a1050;
+  --bgi: linear-gradient(180deg, #2a1050, #7b2a8f 55%, #ff8ab3) fixed;
+  --card: #3b1a6ecc;
+  --solid: #3b1a6e;
+  --ink: #eafcff;
+  --mute: #c9b8ff;
+  --line: #72f7ff;
+  --pri: #ff71ce;
+  --on: #21003a;
+  --r: 12px;
+  --sh: 5px 5px 0 #01cdfe88;
+  --font: "Trebuchet MS", sans-serif;
+  color-scheme: dark;
+}

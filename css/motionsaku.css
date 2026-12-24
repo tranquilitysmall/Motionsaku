@@ -1,0 +1,528 @@
+/* MotionSaku: tata letak dan komponen. Warna & gaya tema ada di motionsaku-themes.css */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+body {
+  background: var(--bgi, var(--bg));
+  color: var(--ink);
+  font: 15px/1.4 var(--font);
+  transition:
+    background-color 0.35s,
+    color 0.35s;
+}
+/* elemen bawaan mesin disembunyikan; hanya yang di bawah ini yang tampil */
+body
+  > :not(#sk):not(.omsTemplateEditor):not(dialog):not(#exportSheet):not(
+    #exportProgressOverlay
+  ):not(#exportResultPreview):not(#toast),
+.hidden,
+[hidden] {
+  display: none !important;
+}
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--card);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r);
+  box-shadow: var(--sh);
+  cursor: pointer;
+  transition:
+    transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.2s,
+    box-shadow 0.2s,
+    background-color 0.3s;
+}
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+button:active {
+  transform: scale(0.96);
+}
+input[type="url"],
+input[type="text"],
+textarea {
+  padding: 13px;
+  background: var(--card);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r);
+  transition: border-color 0.2s;
+}
+:focus-visible {
+  outline: 2px solid var(--pri);
+  outline-offset: 2px;
+}
+input[type="range"] {
+  accent-color: var(--pri);
+}
+.pri,
+#doExport,
+.amDialog [data-import],
+#exportResultSave {
+  background: var(--pri);
+  color: var(--on);
+  font-weight: 600;
+}
+.ico {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.box,
+.projectCard,
+.item,
+dialog,
+#exportSheet,
+#exportProgressOverlay,
+#exportResultPreview,
+#projectSelectionBar {
+  background: var(--card);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r);
+  box-shadow: var(--sh);
+  backdrop-filter: var(--blur, none);
+}
+
+/* Beranda */
+#sk {
+  height: 100%;
+  overflow: auto;
+  padding: 24px max(16px, calc((100% - 1000px) / 2)) 100px;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(26px, 6vw, 38px);
+}
+h2 {
+  font-size: 18px;
+  margin: 28px 0 12px;
+}
+.hint {
+  color: var(--mute);
+  font-size: 13px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.row input {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+#projectList {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+.projectCard {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-touch-callout: none;
+  animation: rise 0.45s both;
+  transition:
+    transform 0.2s,
+    outline-color 0.2s;
+  outline: 3px solid transparent;
+}
+.projectCard:hover {
+  transform: translateY(-3px);
+}
+.projectCard.projectSelected {
+  outline-color: var(--pri);
+  transform: scale(0.97);
+}
+.projectCard.projectSelected::after {
+  content: "✓";
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pri);
+  color: var(--on);
+  animation: pop 0.25s;
+}
+.projectCard svg,
+.projectThumbBadge,
+.projectCard [aria-hidden="true"]:not(.projectThumb) {
+  display: none;
+}
+.projectThumb {
+  width: 64px;
+  height: 88px;
+  flex: none;
+  border-radius: calc(var(--r) / 2);
+  overflow: hidden;
+  background: var(--line);
+}
+.projectThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#projectList > :not(.projectCard) {
+  grid-column: 1/-1;
+  color: var(--mute);
+}
+#projectList > :not(.projectCard) :is(svg, button) {
+  display: none;
+}
+#projectSelectionBar {
+  position: fixed;
+  z-index: 5;
+  left: 50%;
+  bottom: 16px;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  white-space: nowrap;
+  animation: rise 0.3s;
+}
+#projectSelectionBar:not(.active),
+#projectActionExport,
+#projectActionDuplicate,
+#projectSelectionBar svg {
+  display: none !important;
+}
+
+/* Editor */
+.omsTemplateEditor {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto minmax(0, 28%) / minmax(0, 1fr);
+  background: var(--bgi, var(--bg));
+  color: var(--ink);
+  animation: fade 0.3s;
+}
+.omsTemplateEditor
+  > :not(header):not(.omsTemplateBody):not(#skPanel):not(#skTime) {
+  display: none !important;
+}
+.omsTemplateEditor > header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: var(--bw) solid var(--line);
+}
+.omsTemplateEditor > header > :not(.mine) {
+  display: none;
+}
+header .push {
+  margin-left: auto;
+}
+.omsTemplateBody,
+.omsTemplateBody :has([data-template-player]) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+.omsTemplateBody
+  :not([data-template-player]):not(:has([data-template-player])):not(
+    [data-template-player] *
+  ) {
+  display: none !important;
+}
+[data-template-player] {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  background: #000;
+  overflow: hidden;
+}
+#viewport {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+#viewport > :not(#stage):not(:has(#stage)) {
+  display: none !important;
+}
+#stage {
+  max-width: 100%;
+  max-height: 100%;
+}
+#skTime {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+}
+#skTime input {
+  width: 100%;
+}
+.ctrl {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--mute);
+}
+.ctrl button {
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: var(--round, 50%);
+}
+#skPanel {
+  overflow: auto;
+  padding: 12px;
+}
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 10px;
+  margin-bottom: 12px;
+  animation: rise 0.35s both;
+}
+.thumb {
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  background: var(--line) center/cover;
+}
+.item textarea {
+  flex: 1 1 180px;
+}
+.item .push {
+  margin-left: auto;
+}
+@media (min-width: 900px) {
+  .omsTemplateEditor {
+    grid-template: auto minmax(0, 1fr) auto/minmax(0, 1fr) 420px;
+  }
+  .omsTemplateEditor > header {
+    grid-column: 1/3;
+  }
+  .omsTemplateBody {
+    grid-area: 2/1;
+  }
+  #skPanel {
+    grid-area: 2/2/4/3;
+  }
+  #skTime {
+    grid-area: 3/1;
+  }
+}
+@media (max-width: 500px) {
+  header button {
+    padding: 9px 11px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+
+/* Dialog, setting, ekspor */
+dialog {
+  width: min(92vw, 460px);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 20px;
+  color: var(--ink);
+  background: var(--solid, var(--card));
+}
+dialog[open] {
+  animation: pop 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+dialog::backdrop {
+  background: #0008;
+  backdrop-filter: blur(4px);
+}
+.amDialog input {
+  width: 100%;
+  margin: 8px 0;
+}
+.amDialogActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.profile img {
+  width: 112px;
+  height: 112px;
+  border-radius: var(--round, 50%);
+  border: 3px solid var(--pri);
+  object-fit: cover;
+}
+.profile h3 {
+  margin: 0;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.links a {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 14px;
+  color: inherit;
+  text-decoration: none;
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r);
+  transition: transform 0.18s;
+}
+.links a:hover {
+  transform: translateY(-2px);
+}
+.themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+}
+.themes button[aria-pressed="true"] {
+  outline: 3px solid var(--pri);
+  outline-offset: 1px;
+}
+#exportSheet,
+#exportProgressOverlay,
+#exportResultPreview {
+  position: fixed;
+  z-index: 30;
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: min(94vw, 440px);
+  max-height: 92vh;
+  overflow: auto;
+  padding: 18px;
+  background: var(--solid, var(--card));
+  outline: 100vmax solid #0009;
+  animation: pop 0.28s;
+}
+#exportSheet svg,
+#exportProgressOverlay svg,
+#exportResultPreview svg,
+#exportResultPlay,
+#exportResultSeekWrap,
+#exportResultTime,
+#exportResultFullscreen,
+#exportResultClose,
+#exportResultPreview [id*="Ambient"] {
+  display: none !important;
+}
+#exportSheet .exportBody > :not(#videoExportSettings),
+#videoExportSettings
+  > :not(#exportRes):not(:has(#exportRes)):not(:has(#exportFps)) {
+  display: none !important;
+}
+#exportRes {
+  display: flex !important;
+  width: 100%;
+  margin: 12px 0;
+}
+#doExport {
+  width: 100%;
+}
+#exportResultStage video {
+  display: block;
+  width: 100%;
+  max-height: 50vh;
+  margin: 12px 0;
+}
+#toast {
+  position: fixed;
+  z-index: 40;
+  bottom: 14px;
+  left: 50%;
+  translate: -50% 0;
+  padding: 8px 14px;
+  border-radius: var(--r);
+  background: var(--ink);
+  color: var(--bg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+#toast.show {
+  opacity: 1;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.projectCard span:not(.projectThumbBadge):not([aria-hidden]) {
+  display: block;
+}

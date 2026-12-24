@@ -1,0 +1,2175 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
+      name="viewport"
+    />
+    <title>MotionSaku · Editor &amp; Ekspor Animasi</title>
+    <meta content="#0b0a1a" name="theme-color" />
+    <meta content="MotionSaku" name="application-name" />
+    <meta content="yes" name="mobile-web-app-capable" />
+    <meta content="yes" name="apple-mobile-web-app-capable" />
+    <meta
+      content="black-translucent"
+      name="apple-mobile-web-app-status-bar-style"
+    />
+    <meta content="MotionSaku" name="apple-mobile-web-app-title" />
+    <link href="assets/favicon.png" rel="icon" />
+    <link href="assets/icon.png" rel="apple-touch-icon" />
+    <link href="css/motionsaku.css" rel="stylesheet" />
+    <link href="css/motionsaku-themes.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="app">
+      <section class="home simpleHome" id="home">
+        <header class="homeTop">
+          <div aria-label="MotionSaku" class="homeBrand">
+            <span aria-hidden="true" class="homeMark">
+              <img alt="" />
+            </span>
+            <div class="homeWordmark"><b>MotionSaku</b></div>
+          </div>
+          <div class="homeTopActions">
+            <button
+              aria-label="Setting"
+              class="rightBtn"
+              id="msSettingsTopBtn"
+              title="Setting"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="none"
+                stroke-width="1.7"
+                viewbox="0 0 24 24"
+              ></svg>
+              <span>SETTING</span>
+            </button>
+            <button
+              aria-controls="languageModal"
+              aria-haspopup="dialog"
+              aria-label="Bahasa"
+              class="rightBtn languageBtn"
+              id="homeLanguageBtn"
+              title="Bahasa"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                fill="none"
+                stroke-width="1.7"
+                viewbox="0 0 24 24"
+              ></svg>
+            </button>
+            <button
+              aria-label="Instal MotionSaku"
+              class="rightBtn homeInstallBtn"
+              data-i18n-aria-label="ui.installApp"
+              data-i18n-title="ui.installApp"
+              id="homeInstallBtn"
+              title="Instal MotionSaku"
+              type="button"
+            >
+              <span data-i18n="ui.install">INSTAL</span>
+            </button>
+            <button
+              class="rightBtn"
+              data-i18n-title="ui.homeFileHint"
+              id="homeImportMain"
+              title="Buka paket MotionSaku atau XML"
+              type="button"
+            >
+              <svg fill="none" stroke-width="1.7" viewbox="0 0 24 24"></svg>
+              <span id="homeImportLabel">IMPOR</span>
+            </button>
+            <button
+              aria-haspopup="dialog"
+              class="rightBtn"
+              data-i18n-title="ui.linkQr"
+              id="homeAMLink"
+              title="Impor tautan atau kode QR"
+              type="button"
+            >
+              <svg fill="none" stroke-width="1.7" viewbox="0 0 24 24"></svg>
+              <span>LINK / QR</span>
+            </button>
+          </div>
+        </header>
+        <main class="homeMain">
+          <div class="omsMobileTabView active" id="omsTabBeranda">
+            <section
+              aria-label="Impor proyek MotionSaku"
+              class="msImportCard"
+              id="msImportCard"
+            >
+              <div class="msImportHead">
+                <div class="msImportTitle">Impor Proyek</div>
+                <div class="msImportSub">
+                  Tempel tautan proyek di kolom bawah ini, atau pilih file XML
+                  dari perangkatmu.
+                </div>
+              </div>
+              <div class="msImportRow">
+                <input
+                  autocomplete="off"
+                  class="msLinkInput"
+                  id="msLinkInput"
+                  inputmode="url"
+                  placeholder="Tempel tautan proyek di sini (https://…)"
+                  spellcheck="false"
+                  type="url"
+                />
+                <button
+                  class="msBtn msBtnGhost"
+                  id="msLinkPaste"
+                  title="Tempel dari papan klip"
+                  type="button"
+                >
+                  Tempel
+                </button>
+              </div>
+              <div class="msImportActions">
+                <button
+                  class="msBtn msBtnPrimary"
+                  id="msLinkImport"
+                  type="button"
+                >
+                  Impor Tautan
+                </button>
+                <button
+                  class="msBtn msBtnAccent"
+                  id="msChooseXml"
+                  type="button"
+                >
+                  Pilih File XML
+                </button>
+              </div>
+              <div class="msImportHint">
+                Format didukung: .xml · .json · .omproj · .zip
+              </div>
+              <div
+                class="msImportStatus"
+                id="msImportStatus"
+                role="status"
+              ></div>
+            </section>
+            <div class="mHomeHero">
+              <div class="mHomeHeroTitle" data-i18n="ui.heroTitle">
+                Buat Animasi Gerak Luar Biasa
+              </div>
+              <div class="mHomeHeroSub" data-i18n="ui.heroSubtitle">
+                Editor gerak, efek visual, dan compositing profesional standar
+                Alight Motion di perangkat seluler Anda.
+              </div>
+              <button
+                class="mHomeHeroBtn"
+                id="mHeroNewProjectBtn"
+                type="button"
+              >
+                <span aria-hidden="true">＋</span
+                ><span data-i18n="ui.startProject">Mulai Proyek Baru</span>
+              </button>
+            </div>
+            <div class="mQuickGrid">
+              <div class="mQuickCard" id="mQuickNew">
+                <div
+                  class="mQuickIcon"
+                  style="
+                    background: rgba(139, 92, 246, 0.15);
+                    color: var(--oms-m-accent);
+                  "
+                >
+                  ＋
+                </div>
+                <div class="mQuickText">
+                  <b data-i18n="ui.newProjectTitle">Proyek Baru</b
+                  ><span data-i18n="ui.emptyCanvas">Buat kanvas kosong</span>
+                </div>
+              </div>
+              <div class="mQuickCard" id="mQuickTut">
+                <div
+                  class="mQuickIcon"
+                  style="background: rgba(139, 131, 255, 0.15); color: #8b83ff"
+                >
+                  ▶
+                </div>
+                <div class="mQuickText">
+                  <b data-i18n="ui.quickTutorial">Tutorial Cepat</b
+                  ><span data-i18n="ui.learnFeatures">Pelajari fitur</span>
+                </div>
+              </div>
+              <div class="mQuickCard" id="mQuickTmpl">
+                <div
+                  class="mQuickIcon"
+                  style="background: rgba(255, 144, 124, 0.15); color: #ff907c"
+                >
+                  ▦
+                </div>
+                <div class="mQuickText">
+                  <b data-i18n="ui.readyTemplates">Templat Siap</b
+                  ><span data-i18n="ui.startQuickly">Mulai instan</span>
+                </div>
+              </div>
+              <div class="mQuickCard" id="mQuickImport">
+                <div
+                  class="mQuickIcon"
+                  style="background: rgba(255, 209, 102, 0.15); color: #ffd166"
+                >
+                  📁
+                </div>
+                <div class="mQuickText">
+                  <b data-i18n="ui.importProject">Impor Proyek</b
+                  ><span data-i18n="ui.openFiles">Buka berkas</span>
+                </div>
+              </div>
+            </div>
+            <div class="mRecentProjectsWrap">
+              <div class="mSectionHead">
+                <div class="mSectionTitle" data-i18n="ui.recentProjects">
+                  Proyek Terkini
+                </div>
+                <button
+                  class="mSectionMoreBtn"
+                  data-i18n="ui.viewAll"
+                  id="mRecentSeeAll"
+                  type="button"
+                >
+                  Lihat Semua →
+                </button>
+              </div>
+              <div class="mRecentProjectsGrid" id="mRecentProjectsGrid">
+                <div class="mRecentEmptyHint" data-i18n="ui.recentEmpty">
+                  Belum ada proyek. Tekan + untuk membuat proyek pertama.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="omsMobileTabView" id="omsTabTutorial">
+            <div class="mSectionHead">
+              <div class="mSectionTitle" data-i18n="ui.tutorialHeading">
+                Panduan &amp; Tutorial Editor
+              </div>
+            </div>
+            <div class="mTutCard" data-tut="keyframe">
+              <div class="mTutThumb">◆</div>
+              <div class="mTutInfo">
+                <h3 data-i18n="ui.introKeyframes">
+                  Animasi Keyframe &amp; Kurva Easing
+                </h3>
+                <p data-i18n="ui.introKeyframesDesc">
+                  Cara menambahkan titik keyframe pada posisi, skala, dan rotasi
+                  serta mengatur kurva kurvatur Bezier.
+                </p>
+                <span class="mTutTag" data-i18n="ui.introAnimationBasics"
+                  >DASAR ANIMASI</span
+                >
+              </div>
+            </div>
+            <div class="mTutCard" data-tut="3d">
+              <div class="mTutThumb">◇</div>
+              <div class="mTutInfo">
+                <h3 data-i18n="ui.intro3d">Ruang Komposisi 3D &amp; Kamera</h3>
+                <p>
+                  Mengaktifkan TRUE 3D, memindahkan layer di sumbu Z, dan
+                  navigasi kamera orbit.
+                </p>
+                <span class="mTutTag">3D COMPOSITING</span>
+              </div>
+            </div>
+            <div class="mTutCard" data-tut="masking">
+              <div class="mTutThumb">⬡</div>
+              <div class="mTutInfo">
+                <h3 data-i18n="ui.introMask">
+                  Masking Shape &amp; Blending Mode
+                </h3>
+                <p data-i18n="ui.introMaskDesc">
+                  Memotong objek dengan shape geometri dan blending
+                  multiply/screen layaknya pro.
+                </p>
+                <span class="mTutTag">MASK &amp; BLEND</span>
+              </div>
+            </div>
+            <div class="mTutCard" data-tut="effects">
+              <div class="mTutThumb">✦</div>
+              <div class="mTutInfo">
+                <h3 data-i18n="ui.introEffects">
+                  Katalog Efek &amp; Spectrum Audio
+                </h3>
+                <p data-i18n="ui.introEffectsDesc">
+                  Menerapkan chromatic aberration, glow neon, gelombang
+                  visualizer, dan color balance.
+                </p>
+                <span class="mTutTag">VISUAL EFFECTS</span>
+              </div>
+            </div>
+            <div class="mTutCard" data-tut="export">
+              <div class="mTutThumb">↗</div>
+              <div class="mTutInfo">
+                <h3 data-i18n="ui.introExport">
+                  Ekspor Video Resolusi Penuh 60 FPS
+                </h3>
+                <p data-i18n="ui.introExportDesc">
+                  Pengaturan bit-rate, hardware GPU Fast export, dan pratinjau
+                  fullscreen sebelum menyimpan.
+                </p>
+                <span class="mTutTag" data-i18n="ui.introExportTag"
+                  >RENDER &amp; EKSPOR</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="omsMobileTabView" id="omsTabProyek">
+            <section aria-labelledby="workspaceTitle" class="projectsWrap">
+              <div class="sectionRow">
+                <div>
+                  <span class="sectionKicker" id="workspaceKicker"
+                    >WORKSPACE LOKAL</span
+                  >
+                  <h1 id="workspaceTitle">
+                    <span id="workspaceTitleText">Proyek Anda</span>
+                    <span class="projectCountBadge" id="projectCountBadge"
+                      >0</span
+                    >
+                  </h1>
+                </div>
+                <div class="sectionRowActions">
+                  <label
+                    class="projectSort"
+                    id="projectSortLabel"
+                    title="Urutkan proyek"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      fill="none"
+                      stroke-width="1.7"
+                      viewbox="0 0 24 24"
+                    ></svg>
+                    <select aria-label="Urutkan proyek" id="projectSort">
+                      <option id="sortNewest" value="newest">Terbaru</option>
+                      <option id="sortOldest" value="oldest">Terlama</option>
+                      <option id="sortName" value="name">Nama</option>
+                    </select>
+                  </label>
+                  <button class="fabHome" id="newProjectFab" type="button">
+                    <span aria-hidden="true">＋</span
+                    ><b id="newProjectFabLabel">PROYEK BARU</b>
+                  </button>
+                </div>
+              </div>
+              <div class="projectGrid" id="projectList"></div>
+            </section>
+          </div>
+          <div class="omsMobileTabView" id="omsTabTemplate">
+            <div class="mSectionHead">
+              <div class="mSectionTitle" data-i18n="ui.designTemplates">
+                Templat Desain &amp; Motion
+              </div>
+            </div>
+            <div class="mTmplGrid">
+              <div class="mTmplCard">
+                <div class="mTmplCover">
+                  <span style="color: var(--oms-m-accent)">Aᵃ</span>
+                  <span class="mTmplBadge" data-i18n="ui.templateTextTag"
+                    >TEKS</span
+                  >
+                </div>
+                <div class="mTmplBody">
+                  <h4 data-i18n="ui.animatedText">Judul Animasi Teks</h4>
+                  <p data-i18n="ui.animatedTextDesc">
+                    Overshoot scale bounce dengan ease kurva elastis modern.
+                  </p>
+                  <button
+                    class="mTmplUseBtn"
+                    data-i18n="ui.useTemplate"
+                    data-template-use="title"
+                    type="button"
+                  >
+                    Gunakan Templat
+                  </button>
+                </div>
+              </div>
+              <div class="mTmplCard">
+                <div class="mTmplCover">
+                  <span style="color: #8b83ff">◈</span>
+                  <span class="mTmplBadge">3D PARALLAX</span>
+                </div>
+                <div class="mTmplBody">
+                  <h4 data-i18n="ui.parallax3D">Efek Parallax 3D</h4>
+                  <p data-i18n="ui.parallax3DDesc">
+                    Tiga lapisan shape pada bidang kedalaman Z berbeda.
+                  </p>
+                  <button
+                    class="mTmplUseBtn"
+                    data-i18n="ui.useTemplate"
+                    data-template-use="parallax"
+                    type="button"
+                  >
+                    Gunakan Templat
+                  </button>
+                </div>
+              </div>
+              <div class="mTmplCard">
+                <div class="mTmplCover">
+                  <span style="color: #ff907c">⌾</span>
+                  <span class="mTmplBadge" data-i18n="ui.templateCameraTag"
+                    >KAMERA</span
+                  >
+                </div>
+                <div class="mTmplBody">
+                  <h4 data-i18n="ui.cinematicCamera">Kamera Sinematik</h4>
+                  <p data-i18n="ui.cinematicCameraDesc">
+                    Gerakan kamera berputar dengan roll sudut dinamis.
+                  </p>
+                  <button
+                    class="mTmplUseBtn"
+                    data-i18n="ui.useTemplate"
+                    data-template-use="camera"
+                    type="button"
+                  >
+                    Gunakan Templat
+                  </button>
+                </div>
+              </div>
+              <div class="mTmplCard">
+                <div class="mTmplCover">
+                  <span style="color: #ffd166">✦</span>
+                  <span class="mTmplBadge" data-i18n="ui.templateTransitionTag"
+                    >TRANSISI</span
+                  >
+                </div>
+                <div class="mTmplBody">
+                  <h4 data-i18n="ui.fadeScale">Transisi Fade &amp; Scale</h4>
+                  <p data-i18n="ui.fadeScaleDesc">
+                    Transisi zoom-in cepat dengan easing smooth dan opacity.
+                  </p>
+                  <button
+                    class="mTmplUseBtn"
+                    data-i18n="ui.useTemplate"
+                    data-template-use="fade-scale"
+                    type="button"
+                  >
+                    Gunakan Templat
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="omsMobileTabView" id="omsTabSetting">
+            <div class="mSectionHead">
+              <div class="mSectionTitle">Pengaturan &amp; Tentang Aplikasi</div>
+            </div>
+            <div class="msSettingsCard msOwnerCard">
+              <div aria-hidden="true" class="msOwnerAvatar">MH</div>
+              <div class="msOwnerMeta">
+                <div class="msOwnerName">Muhammad Hilmy</div>
+                <div class="msOwnerRole">Owner MotionSaku</div>
+              </div>
+            </div>
+            <div class="msSettingsCard">
+              <div class="msSettingsRow">
+                <span aria-hidden="true" class="msSettingsIcon">🧑‍💻</span
+                ><span class="msSettingsLabel">Nama Owner</span
+                ><b class="msSettingsValue">Muhammad Hilmy</b>
+              </div>
+              <a
+                +=""
+                class="msSettingsRow msSettingsLink"
+                href="+"
+                owner_ig_url=""
+                rel="noopener"
+                target="_blank"
+                ><span aria-hidden="true" class="msSettingsIcon">📸</span
+                ><span class="msSettingsLabel">Instagram</span
+                ><b class="msSettingsValue">@hirumidev</b></a
+              >
+              <a
+                +=""
+                class="msSettingsRow msSettingsLink"
+                href="+"
+                owner_gh_url=""
+                rel="noopener"
+                target="_blank"
+                ><span aria-hidden="true" class="msSettingsIcon">🐉</span
+                ><span class="msSettingsLabel">GitHub</span
+                ><b class="msSettingsValue">HirumiSann</b></a
+              >
+            </div>
+            <div class="msSettingsCard">
+              <div class="msSettingsRow">
+                <span aria-hidden="true" class="msSettingsIcon">🎬</span
+                ><span class="msSettingsLabel">Nama Aplikasi</span
+                ><b class="msSettingsValue">MotionSaku</b>
+              </div>
+              <div class="msSettingsRow">
+                <span aria-hidden="true" class="msSettingsIcon">ℴ️</span
+                ><span class="msSettingsLabel">Versi Mesin</span
+                ><b class="msSettingsValue">V5.238</b>
+              </div>
+              <div class="msSettingsRow">
+                <span aria-hidden="true" class="msSettingsIcon">📄</span
+                ><span class="msSettingsLabel">Lisensi</span
+                ><b class="msSettingsValue">GPL-3.0-only</b>
+              </div>
+            </div>
+            <div class="msSettingsFoot">
+              MotionSaku · dibangun oleh Muhammad Hilmy (@hirumidev · GitHub:
+              HirumiSann)
+            </div>
+          </div>
+        </main>
+        <nav
+          aria-label="Navigasi Bawah"
+          class="mobileBottomNav"
+          data-i18n-aria-label="ui.mobileNavigation"
+          id="mobileBottomNav"
+          role="navigation"
+        >
+          <button
+            aria-label="Beranda"
+            class="mNavTab active"
+            data-i18n-aria-label="ui.homeNav"
+            data-tab="beranda"
+            type="button"
+          >
+            <svg fill="none" viewbox="0 0 24 24"></svg>
+            <span data-i18n="ui.homeNav">Beranda</span>
+          </button>
+          <button
+            aria-label="Setting"
+            class="mNavTab"
+            data-tab="setting"
+            title="Setting"
+            type="button"
+          >
+            <svg
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.6"
+              viewbox="0 0 24 24"
+            ></svg>
+            <span>Setting</span>
+          </button>
+          <button
+            aria-label="Tutorial"
+            class="mNavTab"
+            data-i18n-aria-label="ui.tutorialNav"
+            data-tab="tutorial"
+            type="button"
+          >
+            <svg fill="none" viewbox="0 0 24 24"></svg>
+            <span data-i18n="ui.tutorialNav">Tutorial</span>
+          </button>
+          <div class="mNavFabSlot">
+            <button
+              aria-label="Buat Proyek Baru"
+              class="mNavCenterFab"
+              data-i18n-aria-label="ui.newProjectTitle"
+              data-i18n-title="ui.newProjectTitle"
+              id="mNavCenterFab"
+              title="Buat Proyek Baru"
+              type="button"
+            >
+              <span>＋</span>
+            </button>
+          </div>
+          <button
+            aria-label="Proyek"
+            class="mNavTab"
+            data-i18n-aria-label="ui.projectsNav"
+            data-tab="proyek"
+            type="button"
+          >
+            <svg fill="none" viewbox="0 0 24 24"></svg>
+            <span data-i18n="ui.projectsNav">Proyek</span>
+          </button>
+          <button
+            aria-label="Template"
+            class="mNavTab"
+            data-i18n-aria-label="ui.templatesNav"
+            data-tab="template"
+            type="button"
+          >
+            <svg fill="none" viewbox="0 0 24 24"></svg>
+            <span data-i18n="ui.templatesNav">Template</span>
+          </button>
+        </nav>
+        <div
+          aria-label="Aksi proyek terpilih"
+          class="projectSelectionBar"
+          data-i18n-aria-label="ui.projectSelection"
+          id="projectSelectionBar"
+          role="toolbar"
+        >
+          <div class="projectSelectionCount" id="projectSelectionCount">
+            1 dipilih
+          </div>
+          <button
+            aria-label="Ekspor proyek"
+            class="projectSelectionAction"
+            data-i18n-aria-label="ui.projectExportAction"
+            id="projectActionExport"
+            type="button"
+          >
+            <svg aria-hidden="true" viewbox="0 0 24 24"></svg
+            ><span data-i18n="ui.export">Ekspor</span>
+          </button>
+          <button
+            aria-label="Gandakan proyek"
+            class="projectSelectionAction"
+            data-i18n-aria-label="ui.duplicateProject"
+            id="projectActionDuplicate"
+            type="button"
+          >
+            <svg aria-hidden="true" viewbox="0 0 24 24"></svg
+            ><span>Gandakan</span>
+          </button>
+          <button
+            aria-label="Hapus proyek"
+            class="projectSelectionAction delete"
+            data-i18n-aria-label="ui.deleteProject"
+            id="projectActionDelete"
+            type="button"
+          >
+            <svg aria-hidden="true" viewbox="0 0 24 24"></svg><span>Hapus</span>
+          </button>
+        </div>
+        <div
+          aria-labelledby="languageTitle"
+          aria-modal="true"
+          class="languageModal hidden"
+          id="languageModal"
+          role="dialog"
+        >
+          <section class="languageSheet">
+            <header class="languageSheetHead">
+              <div>
+                <h2 id="languageTitle">Bahasa</h2>
+                <p id="languageDescription">
+                  Pilih bahasa antarmuka MotionSaku.
+                </p>
+              </div>
+              <button
+                aria-label="Tutup"
+                class="languageClose"
+                data-i18n-aria-label="ui.close"
+                id="languageClose"
+                type="button"
+              >
+                ×
+              </button>
+            </header>
+            <div class="languageList" id="languageList"></div>
+            <div class="languageSheetFoot" id="languageFoot">
+              Pilihan tersimpan di perangkat ini dan dapat diubah kapan saja
+              dari beranda.
+            </div>
+          </section>
+        </div>
+      </section>
+      <div
+        aria-describedby="experimentalNoticeIntro"
+        aria-labelledby="experimentalNoticeTitle"
+        aria-modal="true"
+        class="experimentalNotice"
+        id="experimentalNotice"
+        role="dialog"
+      >
+        <section class="experimentalNoticeCard">
+          <header class="experimentalNoticeHead">
+            <span class="experimentalNoticeEyebrow">EXPERIMENTAL PREVIEW</span>
+            <h2 id="experimentalNoticeTitle">
+              MotionSaku masih dalam tahap eksperimen
+            </h2>
+            <p id="experimentalNoticeIntro">
+              Versi yang kamu gunakan sekarang masih merupakan prototipe awal.
+              Fiturnya memang belum banyak dan kemungkinan masih ada beberapa
+              bug.
+            </p>
+          </header>
+          <div class="experimentalNoticeBody">
+            <h3>MotionSaku saat ini</h3>
+            <p>
+              Beberapa bagian seperti
+              <strong
+                >playback, timeline, sistem 3D, performa, dan fitur editor
+                lainnya</strong
+              >
+              masih terus dikembangkan dan disempurnakan.
+            </p>
+            <p>
+              MotionSaku akan berkembang secara bertahap dengan fokus membangun
+              editor motion graphics yang fleksibel, ringan, dan punya workflow
+              yang nyaman digunakan.
+            </p>
+            <h3>Rencana ke depan</h3>
+            <p>
+              Untuk sekarang, MotionSaku dikembangkan sebagai aplikasi berbasis
+              web karena lebih cepat untuk melakukan eksperimen, mencoba fitur
+              baru, dan mengubah sistem editor.
+            </p>
+            <p>
+              Ke depannya, ada rencana untuk membuat
+              <strong>versi aplikasi native, termasuk APK Android</strong>,
+              setelah <strong>Opus Framework</strong> dirilis dan kondisinya
+              sudah cukup matang untuk digunakan.
+            </p>
+            <h3>Apa itu Opus Framework?</h3>
+            <p>
+              <strong>Opus</strong> adalah framework
+              <em>video timeline composition</em> berbasis
+              <strong>Kotlin Multiplatform</strong> yang sedang dikembangkan
+              oleh The Prismatic Company, yang juga melibatkan pengembang yang
+              sebelumnya pernah mengerjakan Alight Motion.
+            </p>
+            <p>
+              Secara sederhana, Opus menyediakan fondasi untuk membuat aplikasi
+              yang berhubungan dengan video dan motion graphics. Framework ini
+              dirancang untuk menangani video, audio, gambar, teks, compositing,
+              animasi, efek visual, timeline multimedia, preview, rendering,
+              export, serta berbagai kebutuhan media lainnya.
+            </p>
+            <p>
+              Cara kerjanya memakai pendekatan yang mirip dengan
+              <strong>Jetpack Compose / Compose Multiplatform</strong>, sehingga
+              timeline dan elemen media dapat bereaksi terhadap perubahan state
+              secara real-time saat pengguna melakukan editing.
+            </p>
+            <p>
+              Opus juga sudah memperlihatkan dukungan untuk
+              <strong>ruang 3D</strong> seperti posisi X, Y, Z, kamera,
+              parallax, dan rotasi tiga dimensi, serta API tingkat rendah untuk
+              <strong>GPU rendering dan custom shader GLSL</strong>.
+            </p>
+            <h3>Kenapa MotionSaku tertarik memakai Opus?</h3>
+            <p>
+              Karena tujuan MotionSaku bukan hanya menjadi editor video biasa.
+              MotionSaku direncanakan berkembang menjadi editor
+              <strong>motion graphics, animation, compositing, dan 3D</strong>.
+            </p>
+            <div class="experimentalNoticeCallout">
+              <strong
+                >Opus bisa menjadi fondasi mesin multimedia MotionSaku</strong
+              >
+              untuk menangani timeline, decoding video/audio, playback,
+              compositing, animasi, efek, filter, GPU rendering, export video,
+              serta sistem 3D dan kamera.
+            </div>
+            <p>
+              Kalau Opus nantinya memang cocok, MotionSaku tidak perlu membangun
+              seluruh engine multimedia dari nol. Pengembangan bisa lebih fokus
+              pada bagian yang benar-benar membentuk identitas MotionSaku:
+              <strong
+                >UI editor, keyframe, timeline, workflow animasi, tools, efek,
+                dan fitur kreatif lainnya.</strong
+              >
+            </p>
+            <p>
+              Opus berbasis Kotlin Multiplatform dan dirancang untuk digunakan
+              di beberapa platform. Pada materi pengembangnya, iPhone, iPad, dan
+              macOS sudah didukung, sementara Android dan Windows masih dalam
+              pengembangan. Dukungan Web dan backend juga direncanakan.
+            </p>
+            <p>
+              Opus juga direncanakan menjadi <strong>open source</strong>,
+              tetapi saat ini masih dipersiapkan sebelum dirilis secara publik.
+            </p>
+            <h3>Belum keputusan final</h3>
+            <p>
+              <strong>Opus belum tentu menjadi engine final MotionSaku.</strong>
+              Setelah framework-nya benar-benar dirilis, baru bisa dilihat
+              apakah performa, fitur, kompatibilitas, lisensi, dan arah
+              pengembangannya cocok dengan kebutuhan MotionSaku.
+            </p>
+            <p>
+              Untuk sekarang, MotionSaku akan tetap berkembang sebagai proyek
+              eksperimen sambil terus membangun fitur dan mencoba berbagai ide.
+            </p>
+            <p>
+              <strong
+                >Terima kasih sudah mencoba MotionSaku dan ikut melihat
+                perkembangannya dari tahap awal.</strong
+              >
+            </p>
+          </div>
+          <footer class="experimentalNoticeFooter">
+            <button
+              class="experimentalNoticeAccept"
+              id="experimentalNoticeAccept"
+              type="button"
+            >
+              Saya Mengerti
+            </button>
+            <button
+              class="experimentalNoticeDontShow"
+              id="experimentalNoticeDontShow"
+              type="button"
+            >
+              Jangan tampilkan lagi
+            </button>
+          </footer>
+        </section>
+      </div>
+      <section class="editor hidden" id="editor">
+        <header class="editorTop">
+          <button
+            aria-label="Kembali ke Beranda"
+            class="topIcon amBackHomeBtn"
+            data-i18n-title="ui.goBack"
+            id="backHome"
+            title="Kembali"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="amExitProjectSvg"
+              fill="currentColor"
+              height="20"
+              viewbox="0 0 21 21"
+              width="20"
+            ></svg>
+          </button>
+          <div class="editorTitle" id="editorTitle">
+            Tanpa judul<small>1080 × 1920 • 30 fps</small>
+          </div>
+          <div class="topActions">
+            <button
+              class="topIcon"
+              id="saveProject"
+              style="display: none !important"
+              title="Simpan"
+            >
+              ⤓
+            </button>
+            <button
+              aria-label="Pengaturan Proyek"
+              class="topIcon amTopActionBtn"
+              data-i18n-aria-label="ui.projectSettings"
+              data-i18n-title="ui.projectSettings"
+              id="settingsBtn"
+              title="Pengaturan"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="amTopIconSvg"
+                fill="currentColor"
+                height="22"
+                viewbox="0 0 83 83"
+                width="22"
+              ></svg>
+            </button>
+            <button
+              aria-label="Pintasan Keyboard"
+              class="topIcon"
+              id="shortcutsHelpBtn"
+              style="display: none !important"
+              title="Pintasan Keyboard (F1 / ?)"
+            >
+              ?
+            </button>
+            <button
+              aria-label="Sembunyikan bilah atas"
+              class="topIcon editorTopCollapseBtn"
+              id="collapseEditorTop"
+              style="display: none !important"
+              title="Sembunyikan bilah atas"
+              type="button"
+            >
+              −
+            </button>
+            <button
+              aria-label="Tampilkan bilah atas"
+              class="topIcon restoreEditorTopBtn"
+              id="restoreEditorTop"
+              style="display: none !important"
+              title="Tampilkan bilah atas"
+              type="button"
+            >
+              ＋
+            </button>
+            <button
+              aria-label="Ekspor &amp; Bagikan"
+              class="topIcon amTopActionBtn"
+              data-i18n-aria-label="ui.exportShare"
+              data-i18n-title="ui.export"
+              id="openExport"
+              title="Ekspor"
+              type="button"
+            >
+              <svg
+                aria-hidden="true"
+                class="amTopIconSvg"
+                fill="currentColor"
+                height="22"
+                viewbox="0 0 20 20"
+                width="22"
+              ></svg>
+            </button>
+          </div>
+        </header>
+        <main class="editorMain">
+          <section class="previewArea">
+            <div class="viewport" id="viewport">
+              <div class="canvasWrap" id="canvasWrap">
+                <canvas id="stage"></canvas>
+                <canvas
+                  aria-hidden="true"
+                  class="timelinePreRenderSurface"
+                  id="timelinePreRenderSurface"
+                ></canvas>
+                <canvas
+                  class="gpuInteractionLayer"
+                  id="interactionLayer"
+                ></canvas>
+                <canvas
+                  class="gpuInteractionAbove"
+                  id="interactionAbove"
+                ></canvas>
+                <canvas
+                  aria-hidden="true"
+                  class="playbackSelectionOutline"
+                  hidden=""
+                  id="playbackSelectionOutline"
+                ></canvas>
+              </div>
+              <div class="axisBadge" id="modeBadge"><b>2D</b> COMPOSITE</div>
+            </div>
+            <div class="previewTools">
+              <div class="grow editorSplitSlot">
+                <button
+                  aria-label="Geser batas preview dan timeline"
+                  class="editorSplitHandle"
+                  id="editorSplitHandle"
+                  title="Tahan lalu geser vertikal untuk mengatur tinggi timeline"
+                  type="button"
+                >
+                  <span aria-hidden="true" class="editorSplitGrip"></span>
+                </button>
+              </div>
+              <div class="tc" id="previewTime">00:00:00</div>
+              <div class="zoomCtl">
+                <span>−</span
+                ><input
+                  id="zoom"
+                  max="300"
+                  min="10"
+                  type="range"
+                  value="70"
+                /><span>＋</span>
+              </div>
+            </div>
+          </section>
+          <div
+            aria-label="Geser lebar preview dan timeline"
+            aria-orientation="vertical"
+            class="desktopHorizontalSplitter"
+            id="desktopHorizontalSplitter"
+            role="separator"
+            title="Tahan lalu geser ke samping untuk mengatur lebar video dan timeline"
+          >
+            <div aria-hidden="true" class="desktopSplitterGrip"></div>
+          </div>
+          <section class="timelineArea">
+            <div class="transport transportBalanced">
+              <div class="transportLeft">
+                <button
+                  aria-label="Undo"
+                  class="transportNavSvgBtn amUndoBtn"
+                  data-i18n-aria-label="ui.undoBtn"
+                  data-i18n-title="ui.undoBtn"
+                  id="undoBtn"
+                  title="Undo"
+                  type="button"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="transportNavSvg amUndoRedoSvg"
+                    viewbox="0 0 20 13"
+                  ></svg>
+                </button>
+                <button
+                  aria-label="Redo"
+                  class="transportNavSvgBtn amRedoBtn"
+                  data-i18n-aria-label="ui.redoBtn"
+                  data-i18n-title="ui.redoBtn"
+                  id="redoBtn"
+                  title="Redo"
+                  type="button"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="transportNavSvg amUndoRedoSvg"
+                    viewbox="0 0 20 13"
+                  ></svg>
+                </button>
+                <button
+                  aria-label="Ke awal timeline"
+                  class="transportNavSvgBtn"
+                  data-i18n-aria-label="ui.jumpStart"
+                  data-i18n-title="ui.jumpStart"
+                  id="jumpStart"
+                  title="Ke awal timeline"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="transportNavSvg transportNavSvgJump"
+                    viewbox="0 0 28 24"
+                  ></svg>
+                </button>
+                <button
+                  aria-label="Keyframe sebelumnya"
+                  class="transportNavSvgBtn"
+                  data-i18n-aria-label="ui.prevKey"
+                  data-i18n-title="ui.prevKey"
+                  id="prevKey"
+                  title="Keyframe sebelumnya"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="transportNavSvg transportNavSvgKey"
+                    viewbox="0 0 28 24"
+                  ></svg>
+                </button>
+              </div>
+              <div class="transportCenter">
+                <button
+                  aria-label="Putar"
+                  data-i18n-aria-label="ui.playBtn"
+                  data-i18n-title="ui.playBtn"
+                  id="playBtn"
+                  title="Putar"
+                ></button>
+              </div>
+              <div class="transportRight">
+                <button
+                  aria-label="Keyframe berikutnya"
+                  class="transportNavSvgBtn"
+                  data-i18n-aria-label="ui.nextKey"
+                  data-i18n-title="ui.nextKey"
+                  id="nextKey"
+                  title="Keyframe berikutnya"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="transportNavSvg transportNavSvgKey"
+                    viewbox="0 0 28 24"
+                  ></svg>
+                </button>
+                <button
+                  aria-label="Ke akhir timeline"
+                  class="transportNavSvgBtn"
+                  data-i18n-aria-label="ui.jumpEnd"
+                  data-i18n-title="ui.jumpEnd"
+                  id="jumpEnd"
+                  title="Ke akhir timeline"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="transportNavSvg transportNavSvgJump"
+                    viewbox="0 0 28 24"
+                  ></svg>
+                </button>
+                <button id="audioToggle">♫</button>
+                <button
+                  aria-expanded="false"
+                  aria-haspopup="dialog"
+                  aria-label="Aksi Layer"
+                  class="layerActionsBtn"
+                  data-i18n-aria-label="ui.layerActions"
+                  data-i18n-title="ui.layerActions"
+                  id="layerActionsBtn"
+                  title="Aksi Layer"
+                  type="button"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="layerActionsToolbarIcon"
+                  ></span>
+                </button>
+                <button
+                  aria-hidden="true"
+                  class="active"
+                  hidden=""
+                  id="snapToggle"
+                  tabindex="-1"
+                  type="button"
+                >
+                  ⌗
+                </button>
+                <button
+                  aria-controls="viewmodeMenu"
+                  aria-expanded="false"
+                  aria-haspopup="menu"
+                  aria-label="Opsi Tampilan &amp; Aksi"
+                  class="transportNavSvgBtn amViewmodeBtn"
+                  data-i18n-aria-label="ui.viewOptions"
+                  data-i18n-title="ui.viewOptions"
+                  id="viewmodeBtn"
+                  title="Opsi Tampilan &amp; Aksi"
+                  type="button"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="transportNavSvg amViewmodeSvg"
+                    viewbox="0 0 20 37"
+                  ></svg>
+                </button>
+              </div>
+            </div>
+            <div
+              aria-hidden="true"
+              class="layerActionsShade hidden"
+              id="viewmodeMenuBackdrop"
+            ></div>
+            <div
+              aria-label="Opsi Tampilan &amp; Aksi"
+              class="layerActionsPopup hidden"
+              data-i18n-aria-label="ui.viewOptions"
+              id="viewmodeMenu"
+              role="menu"
+            >
+              <div class="layerActionsHead">
+                <div>
+                  <b data-i18n="ui.viewOptions">Opsi Tampilan &amp; Aksi</b>
+                </div>
+                <button
+                  aria-label="Tutup"
+                  data-i18n-aria-label="ui.close"
+                  id="viewmodeMenuClose"
+                  type="button"
+                >
+                  ×
+                </button>
+              </div>
+              <div class="layerActionsList">
+                <button
+                  aria-describedby="preRenderRecordMenuDesc"
+                  aria-label="Rekam Pre-render"
+                  aria-pressed="false"
+                  class="layerActionRow amMenuRow preRenderRecordBtn"
+                  id="preRenderRecordBtn"
+                  role="menuitem"
+                  title="Rekam Pre-render"
+                  type="button"
+                >
+                  <span class="amMenuRowIcon">
+                    <svg
+                      aria-hidden="true"
+                      class="amMenuSvg"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.7"
+                      viewbox="0 0 24 24"
+                    ></svg>
+                  </span>
+                  <span class="layerActionCopy">
+                    <b>Rekam Pre-render</b>
+                    <small id="preRenderRecordMenuDesc"
+                      >Render cache cepat untuk playback lancar</small
+                    >
+                  </span>
+                </button>
+                <button
+                  aria-describedby="cameraViewMenuDesc"
+                  aria-label="Lihat melalui kamera"
+                  class="layerActionRow amMenuRow"
+                  id="cameraView"
+                  role="menuitem"
+                  title="Lihat melalui kamera"
+                  type="button"
+                >
+                  <span class="amMenuRowIcon">
+                    <svg
+                      aria-hidden="true"
+                      class="amMenuSvg amCamOffSvg"
+                      viewbox="0 0 27 23"
+                    ></svg>
+                    <svg
+                      aria-hidden="true"
+                      class="amMenuSvg amCamOnSvg"
+                      viewbox="0 0 27 23"
+                    ></svg>
+                  </span>
+                  <span class="layerActionCopy">
+                    <b>Lihat Melalui Kamera</b>
+                    <small id="cameraViewMenuDesc"
+                      >Alihkan antara Kamera &amp; Editor Orbit</small
+                    >
+                  </span>
+                </button>
+                <button
+                  aria-describedby="toggle3dMenuDesc"
+                  aria-label="Ruang 3D"
+                  class="layerActionRow amMenuRow"
+                  id="toggle3d"
+                  role="menuitem"
+                  title="Ruang 3D"
+                  type="button"
+                >
+                  <span class="amMenuRowIcon">
+                    <svg
+                      aria-hidden="true"
+                      class="amMenuSvg"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.7"
+                      viewbox="0 0 24 24"
+                    ></svg>
+                  </span>
+                  <span class="layerActionCopy">
+                    <b>Ruang 3D</b>
+                    <small data-i18n="ui.enableDepth" id="toggle3dMenuDesc"
+                      >Aktifkan koordinat 3D &amp; kedalaman Z</small
+                    >
+                  </span>
+                </button>
+                <button
+                  aria-describedby="fitMenuDesc"
+                  aria-label="Sesuaikan Area Komposisi"
+                  class="layerActionRow amMenuRow"
+                  data-i18n-aria-label="ui.compositionFit"
+                  data-i18n-title="ui.compositionFit"
+                  id="fitBtn"
+                  role="menuitem"
+                  title="Sesuaikan Area Komposisi"
+                  type="button"
+                >
+                  <span class="amMenuRowIcon">
+                    <svg
+                      aria-hidden="true"
+                      class="amMenuSvg"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.7"
+                      viewbox="0 0 24 24"
+                    ></svg>
+                  </span>
+                  <span class="layerActionCopy">
+                    <b data-i18n="ui.compositionFit"
+                      >Sesuaikan Ruang Komposisi</b
+                    >
+                    <small data-i18n="ui.compositionFitDesc" id="fitMenuDesc"
+                      >Paskan kanvas ke area preview</small
+                    >
+                  </span>
+                </button>
+              </div>
+            </div>
+            <div class="timelineScroll" id="timelineScroll">
+              <div class="timelineInner" id="timelineInner">
+                <div class="ruler" id="ruler"></div>
+                <div id="tracks"></div>
+              </div>
+            </div>
+            <button
+              aria-controls="omsMarkerDialog"
+              aria-pressed="false"
+              class="timeRead"
+              id="timeRead"
+              type="button"
+            >
+              00:00:00
+            </button>
+            <div
+              aria-hidden="true"
+              class="liveAudioMeter"
+              id="liveAudioMeter"
+            ></div>
+            <div class="timelineZoomBadge" id="timelineZoomBadge">1.0×</div>
+            <div class="playhead" id="playhead"></div>
+            <div class="bottomTools" id="bottomTools">
+              <button class="active" data-tool="shapes">
+                <span>◇</span>Bentuk</button
+              ><button data-tool="media"><span>▧</span>Media</button
+              ><button data-tool="audio"><span>♫</span>Audio</button
+              ><button data-tool="objects"><span>◈</span>Objek / Elemen</button
+              ><button data-tool="templates"><span>▦</span>Templat</button
+              ><button data-tool="vector"><span>✎</span>Gambar Vektor</button
+              ><button data-tool="text"><span>Aᵃ</span>Teks</button>
+            </div>
+            <button class="plusBtn" id="plusBtn">＋</button>
+            <section class="drawer hidden" id="drawer"></section>
+          </section>
+        </main>
+      </section>
+    </div>
+    <div class="modalShade hidden" id="newModal">
+      <div class="modal">
+        <div class="modalHead">
+          Proyek Baru <button id="closeNew">×</button>
+        </div>
+        <div class="seg">
+          <button class="active" data-i18n="ui.newProjectTab">PROYEK</button
+          ><button data-i18n="ui.newElementTab">ELEMEN</button>
+        </div>
+        <input
+          id="newName"
+          style="
+            width: 100%;
+            height: 38px;
+            border: 1px solid #dfe1e7;
+            border-radius: 8px;
+            padding: 0 10px;
+          "
+          value="Project Baru"
+        />
+        <div class="aspectGrid" id="aspectGrid">
+          <button class="aspect" data-r="16:9">
+            <div class="ratioIcon"><i class="r169"></i></div>
+            16:9
+          </button>
+          <button class="aspect active" data-r="9:16">
+            <div class="ratioIcon"><i class="r916"></i></div>
+            9:16
+          </button>
+          <button class="aspect" data-r="4:5">
+            <div class="ratioIcon"><i class="r45"></i></div>
+            4:5
+          </button>
+          <button class="aspect" data-r="1:1">
+            <div class="ratioIcon"><i class="r11"></i></div>
+            1:1
+          </button>
+          <button class="aspect" data-r="4:3">
+            <div class="ratioIcon"><i class="r43"></i></div>
+            4:3
+          </button>
+          <button class="aspect" data-r="custom">
+            <div class="ratioIcon">✎</div>
+            Kustom
+          </button>
+        </div>
+        <div class="settingsList">
+          <div class="settingRow" id="newCustomRow" style="display: none">
+            <label data-i18n="ui.customSize">Ukuran Kustom (px)</label>
+            <div
+              style="display: flex; gap: 6px; align-items: center; min-width: 0"
+            >
+              <input
+                aria-label="Lebar"
+                id="newCustomW"
+                inputmode="numeric"
+                max="8192"
+                min="16"
+                step="2"
+                style="width: 100%; min-width: 0"
+                type="number"
+                value="1080"
+              /><span style="color: #888">×</span
+              ><input
+                aria-label="Tinggi"
+                id="newCustomH"
+                inputmode="numeric"
+                max="8192"
+                min="16"
+                step="2"
+                style="width: 100%; min-width: 0"
+                type="number"
+                value="1920"
+              />
+            </div>
+          </div>
+          <div class="settingRow">
+            <label data-i18n="ui.resolution">Resolusi</label
+            ><select id="newRes">
+              <option value="720">720p (HD)</option>
+              <option selected="" value="1080">1080p (FHD)</option>
+              <option value="1440">1440p (2K)</option>
+            </select>
+          </div>
+          <div class="settingRow">
+            <label data-i18n="ui.frameRate">Frame Rate</label
+            ><select id="newFps">
+              <option>15</option>
+              <option>18</option>
+              <option>20</option>
+              <option>24</option>
+              <option>25</option>
+              <option selected="">30</option>
+              <option>48</option>
+              <option>50</option>
+              <option>60</option>
+              <option>90</option>
+              <option>120</option>
+            </select>
+          </div>
+          <div class="settingRow">
+            <label data-i18n="ui.duration">Durasi</label
+            ><select id="newDur">
+              <option data-i18n="ui.seconds10" value="10">10 detik</option>
+              <option data-i18n="ui.seconds15" value="15">15 detik</option>
+              <option data-i18n="ui.seconds30" value="30">30 detik</option>
+              <option data-i18n="ui.seconds60" value="60">60 detik</option>
+            </select>
+          </div>
+          <div class="settingRow">
+            <label data-i18n="ui.background">Latar Belakang</label
+            ><input id="newBg" type="color" value="#ffffff" />
+          </div>
+        </div>
+        <button
+          class="createBtn"
+          data-i18n="ui.createProject"
+          id="createProject"
+        >
+          BUAT PROYEK
+        </button>
+      </div>
+    </div>
+    <div
+      aria-labelledby="shortcutsModalTitle"
+      aria-modal="true"
+      class="modalShade hidden"
+      id="shortcutsModal"
+      role="dialog"
+    >
+      <div class="modal shortcutsModalCard">
+        <div class="shortcutsModalHead">
+          <span id="shortcutsModalTitle">Pintasan Keyboard</span>
+          <button aria-label="Tutup" id="closeShortcutsModal" type="button">
+            ×
+          </button>
+        </div>
+        <div class="shortcutsModalSubtitle" id="shortcutsModalSubtitle">
+          Sesuaikan kombinasi tombol untuk mempercepat alur kerja pengeditan.
+        </div>
+        <div class="shortcutsModalBody" id="shortcutsList"></div>
+        <div class="shortcutsModalFoot">
+          <button
+            class="shortcutsResetBtn"
+            id="resetShortcutsBtn"
+            type="button"
+          >
+            Reset ke Bawaan
+          </button>
+          <button class="shortcutsDoneBtn" id="doneShortcutsBtn" type="button">
+            Selesai
+          </button>
+        </div>
+      </div>
+    </div>
+    <div
+      aria-labelledby="remapActionTitle"
+      aria-modal="true"
+      class="modalShade hidden"
+      id="shortcutRemapModal"
+      role="dialog"
+    >
+      <div class="modal shortcutRemapCard">
+        <div class="shortcutsModalHead">
+          <span id="remapActionTitle">Ganti Pintasan</span>
+          <button aria-label="Tutup" id="closeRemapModal" type="button">
+            ×
+          </button>
+        </div>
+        <p class="remapPromptText" id="remapPromptText">
+          Tekan kombinasi tombol baru di keyboard Anda...
+        </p>
+        <div class="remapKeyDisplay" id="remapKeyDisplay">
+          <kbd class="shortcutKbd">Tekan tombol...</kbd>
+        </div>
+        <div class="remapConflictText hidden" id="remapConflictText"></div>
+        <div class="remapActions">
+          <button class="remapCancelBtn" id="cancelRemapBtn" type="button">
+            Batal
+          </button>
+          <button
+            class="remapSaveBtn"
+            disabled=""
+            id="saveRemapBtn"
+            type="button"
+          >
+            Simpan
+          </button>
+        </div>
+      </div>
+    </div>
+    <input
+      accept="image/*,video/*,audio/*"
+      hidden=""
+      id="mediaInput"
+      multiple=""
+      type="file"
+    />
+    <input
+      accept="application/json,text/xml,.json,.xml,.omproj,.zip"
+      hidden=""
+      id="projectInput"
+      type="file"
+    />
+    <div
+      aria-hidden="true"
+      class="layerActionsShade hidden"
+      id="layerActionsShade"
+    >
+      <section
+        aria-label="Aksi Layer"
+        aria-modal="true"
+        class="layerActionsPopup"
+        data-i18n-aria-label="ui.layerActions"
+        id="layerActionsPopup"
+        role="dialog"
+      >
+        <div class="layerActionsHead">
+          <div><b data-i18n="ui.layerActions">Aksi Layer</b></div>
+          <button
+            aria-label="Tutup"
+            data-i18n-aria-label="ui.close"
+            id="layerActionsClose"
+            type="button"
+          >
+            ×
+          </button>
+        </div>
+        <div class="layerActionsList">
+          <button
+            class="layerActionRow"
+            data-layer-action="select-multiple"
+            type="button"
+          >
+            <span aria-hidden="true" class="layerActionMenuIcon selectAll"
+              ><i></i
+            ></span>
+            <span class="layerActionCopy"
+              ><b>Pilih Beberapa Layer</b
+              ><small
+                >Aktifkan mode pilih, lalu klik layer di timeline</small
+              ></span
+            >
+          </button>
+          <button
+            class="layerActionRow"
+            data-layer-action="select-all"
+            type="button"
+          >
+            <span aria-hidden="true" class="layerActionMenuIcon selectAll"
+              ><i></i
+            ></span>
+            <span class="layerActionCopy"
+              ><b data-i18n="ui.selectAllLayers">Pilih Semua Layer</b
+              ><small data-i18n="ui.selectAllHint"
+                >Pilih seluruh layer di timeline</small
+              ></span
+            >
+          </button>
+          <button
+            class="layerActionRow"
+            data-layer-action="export-selected"
+            type="button"
+          >
+            <span aria-hidden="true" class="layerActionMenuIcon exportSelection"
+              ><i>↗</i></span
+            >
+            <span class="layerActionCopy"
+              ><b data-i18n="ui.exportSelectedLayers">Ekspor Layer Terpilih</b
+              ><small data-i18n="ui.exportSelectedHint"
+                >Hanya layer terpilih, dari awal paling kiri sampai ujung paling
+                kanan</small
+              ></span
+            >
+          </button>
+          <button
+            class="layerActionRow"
+            data-layer-action="duplicate"
+            type="button"
+          >
+            <span aria-hidden="true" class="layerActionMenuIcon duplicate"
+              ><i></i
+            ></span>
+            <span class="layerActionCopy"
+              ><b data-i18n="ui.duplicateLayer">Gandakan 1 Layer</b
+              ><small data-i18n="ui.duplicateLayerHint"
+                >Duplikat layer terpilih beserta keyframe &amp; efek</small
+              ></span
+            >
+          </button>
+          <button
+            class="layerActionRow"
+            data-layer-action="copy-layer"
+            type="button"
+          >
+            <span aria-hidden="true" class="layerActionMenuIcon copyLayer"
+              ><i></i
+            ></span>
+            <span class="layerActionCopy"
+              ><b data-i18n="ui.copyLayer">Salin 1 Layer</b
+              ><small data-i18n="ui.copyLayerHint"
+                >Termasuk keyframe dan efek</small
+              ></span
+            >
+          </button>
+          <button
+            class="layerActionRow"
+            data-layer-action="paste-layer"
+            type="button"
+          >
+            <span aria-hidden="true" class="layerActionMenuIcon pasteLayer"
+              ><i></i
+            ></span>
+            <span class="layerActionCopy"
+              ><b data-i18n="ui.pasteLayer">Tempel 1 Layer</b
+              ><small data-i18n="ui.pasteLayerHint"
+                >Aktif hanya saat tidak ada layer terpilih</small
+              ></span
+            >
+          </button>
+          <button
+            class="layerActionRow"
+            data-layer-action="paste-style"
+            type="button"
+          >
+            <span aria-hidden="true" class="layerActionMenuIcon pasteStyle"
+              ><i>S</i></span
+            >
+            <span class="layerActionCopy"
+              ><b data-i18n="ui.pasteStyle">Tempel Gaya</b
+              ><small data-i18n="ui.pasteStyleHint"
+                >Keyframe + efek ke layer lain</small
+              ></span
+            >
+          </button>
+        </div>
+        <div
+          aria-live="polite"
+          class="layerActionsStatus"
+          id="layerActionsStatus"
+        ></div>
+      </section>
+    </div>
+    <div class="toast" id="toast"></div>
+    <section
+      aria-labelledby="exportResultTitle"
+      aria-modal="true"
+      class="exportResultPreview hidden"
+      id="exportResultPreview"
+      role="dialog"
+    >
+      <div class="exportResultTop" id="exportResultTitle">
+        <button
+          aria-label="Kembali ke editor"
+          class="exportResultTopBack"
+          data-i18n="ui.goBack"
+          data-i18n-aria-label="ui.backToEditor"
+          id="exportResultBackTop"
+          type="button"
+        >
+          Kembali
+        </button>
+        <div class="exportResultTopText">
+          <small data-i18n="ui.exportResult">HASIL EKSPOR</small
+          ><b data-i18n="ui.previewResult">Pratinjau video</b>
+        </div>
+      </div>
+      <div class="exportResultStage" id="exportResultStage">
+        <div class="exportResultMediaWrap">
+          <canvas
+            aria-hidden="true"
+            class="exportResultAmbient active"
+            height="36"
+            id="exportResultAmbientA"
+            width="64"
+          ></canvas>
+          <canvas
+            aria-hidden="true"
+            class="exportResultAmbient"
+            height="36"
+            id="exportResultAmbientB"
+            width="64"
+          ></canvas>
+          <div aria-hidden="true" class="exportResultAmbientShade"></div>
+          <video
+            aria-label="Preview video hasil ekspor"
+            id="exportResultVideo"
+            playsinline=""
+            preload="metadata"
+          ></video>
+        </div>
+        <div class="exportResultControls">
+          <button
+            aria-label="Putar video"
+            class="exportResultPlay"
+            data-i18n-aria-label="ui.playVideo"
+            id="exportResultPlay"
+            type="button"
+          >
+            <svg aria-hidden="true" viewbox="0 0 24 24"></svg>
+          </button>
+          <div class="exportResultSeekWrap" id="exportResultSeekWrap">
+            <div aria-hidden="true" class="exportResultSeekTrack"></div>
+            <input
+              aria-label="Posisi video"
+              class="exportResultSeek"
+              data-i18n-aria-label="ui.videoPosition"
+              id="exportResultSeek"
+              max="1000"
+              min="0"
+              step="1"
+              type="range"
+              value="0"
+            />
+          </div>
+          <div class="exportResultTime" id="exportResultTime">0:00 / 0:00</div>
+          <button
+            aria-label="Layar penuh"
+            class="exportResultFullscreen"
+            data-i18n-aria-label="ui.fullscreen"
+            data-i18n-title="ui.fullscreen"
+            id="exportResultFullscreen"
+            title="Layar penuh"
+            type="button"
+          >
+            <svg aria-hidden="true" viewbox="0 0 24 24"></svg>
+          </button>
+        </div>
+      </div>
+      <div class="exportResultBottom">
+        <div class="exportResultMeta" id="exportResultMeta"></div>
+        <div class="exportResultActions">
+          <button
+            class="exportResultAction"
+            id="exportResultSave"
+            type="button"
+          >
+            <svg aria-hidden="true" viewbox="0 0 24 24"></svg>
+            <span>Simpan</span>
+          </button>
+          <button
+            class="exportResultAction"
+            id="exportResultShare"
+            type="button"
+          >
+            <svg aria-hidden="true" viewbox="0 0 24 24"></svg>
+            <span>Bagikan</span>
+          </button>
+        </div>
+        <button
+          class="exportResultClose"
+          data-i18n="ui.backToEditor"
+          id="exportResultClose"
+          type="button"
+        >
+          Kembali ke editor
+        </button>
+      </div>
+    </section>
+    <section
+      aria-labelledby="exportOverlayTitle"
+      aria-modal="true"
+      class="exportProgressOverlay hidden"
+      id="exportProgressOverlay"
+      role="dialog"
+    >
+      <div class="exportOverlayCenter">
+        <div class="exportOverlayTitle" id="exportOverlayTitle">
+          Exporting Video
+        </div>
+        <div class="exportOverlayBarTrack">
+          <div class="exportOverlayBarFill" id="exportOverlayProgress"></div>
+        </div>
+        <div class="exportOverlayMetaRow">
+          <span class="exportOverlayPercent" id="exportOverlayPercent">0%</span>
+          <span
+            class="exportOverlayRemaining"
+            id="exportOverlayRemaining"
+          ></span>
+        </div>
+      </div>
+      <div class="exportOverlayBottom">
+        <button
+          class="exportOverlayCancelBtn"
+          data-i18n="ui.cancel"
+          id="exportOverlayCancel"
+          type="button"
+        >
+          Cancel
+        </button>
+        <div class="exportOverlayFooter">
+          <svg
+            aria-hidden="true"
+            class="exportOverlayWarnIcon"
+            fill="none"
+            height="26"
+            viewbox="0 0 26 26"
+            width="26"
+          ></svg>
+          <span class="exportOverlayWarnText" id="exportOverlayWarning"
+            >Please do not leave MotionSaku or lock your screen while export is
+            in progress.</span
+          >
+        </div>
+      </div>
+    </section>
+    <section
+      aria-labelledby="exportTitle"
+      class="exportSheet hidden"
+      id="exportSheet"
+    >
+      <div class="exportTop">
+        <button
+          aria-label="Tutup"
+          data-i18n-aria-label="ui.close"
+          id="closeExport"
+          type="button"
+        >
+          ×</button
+        ><b data-i18n="ui.exportShare" id="exportTitle">Ekspor &amp; Bagikan</b
+        ><span></span>
+      </div>
+      <div class="exportBody">
+        <div
+          aria-label="Format ekspor"
+          class="exportFormats"
+          data-i18n-aria-label="ui.formatOptions"
+          role="group"
+        >
+          <div
+            class="exportOption exportOptionVideo"
+            data-export-format="video"
+          >
+            <button
+              aria-pressed="false"
+              class="radioRow exportFormatChoice"
+              type="button"
+            >
+              <span aria-hidden="true" class="radioDot"></span
+              ><b>Video</b></button
+            ><span class="exportFormatBadge">MP4 / WebM</span>
+          </div>
+          <div
+            class="exportOption nonVideoExportOption"
+            data-export-format="png"
+          >
+            <button
+              aria-pressed="false"
+              class="radioRow exportFormatChoice"
+              type="button"
+            >
+              <span aria-hidden="true" class="radioDot"></span
+              ><b data-i18n="ui.currentFrame">Frame Saat Ini</b></button
+            ><button
+              aria-label="Ekspor Frame Saat Ini"
+              class="exportFormatBadge"
+              data-i18n-aria-label="ui.currentFramePng"
+              id="exportPng"
+              type="button"
+            >
+              PNG
+            </button>
+          </div>
+          <div
+            class="exportOption nonVideoExportOption"
+            data-export-format="json"
+          >
+            <button
+              aria-pressed="false"
+              class="radioRow exportFormatChoice"
+              type="button"
+            >
+              <span aria-hidden="true" class="radioDot"></span
+              ><b data-i18n="ui.projectPackage">Paket Proyek</b></button
+            ><button
+              aria-label="Ekspor Paket Proyek"
+              class="exportFormatBadge"
+              data-i18n-aria-label="ui.exportPackage"
+              id="exportJson"
+              type="button"
+            >
+              JSON
+            </button>
+          </div>
+          <div
+            class="exportOption nonVideoExportOption"
+            data-export-format="bundle"
+          >
+            <button
+              aria-controls="exportBundlePanel"
+              aria-pressed="false"
+              class="radioRow exportFormatChoice"
+              type="button"
+            >
+              <span aria-hidden="true" class="radioDot"></span
+              ><b data-i18n="ui.projectBundle" id="exportBundleLabel"
+                >Bundel Proyek</b
+              ></button
+            ><span class="exportFormatBadge">OMPROJ</span>
+          </div>
+          <div
+            class="exportOption nonVideoExportOption"
+            data-export-format="xml"
+          >
+            <button
+              aria-pressed="false"
+              class="radioRow exportFormatChoice"
+              type="button"
+            >
+              <span aria-hidden="true" class="radioDot"></span
+              ><b>XML Interchange</b></button
+            ><button
+              aria-label="Ekspor XML Interchange"
+              class="exportFormatBadge"
+              data-i18n-aria-label="ui.exportXML"
+              id="exportXml"
+              type="button"
+            >
+              XML
+            </button>
+          </div>
+          <div
+            class="exportOption nonVideoExportOption"
+            data-export-format="amlink"
+          >
+            <button
+              aria-pressed="false"
+              class="radioRow exportFormatChoice"
+              type="button"
+            >
+              <span aria-hidden="true" class="radioDot"></span
+              ><b data-i18n="ui.amLinkShare"
+                >Link Share Alight Motion</b
+              ></button
+            ><button
+              aria-label="Ekspor Link Share Alight Motion"
+              class="exportFormatBadge"
+              data-i18n-aria-label="ui.publishAMLink"
+              id="exportAmLink"
+              type="button"
+            >
+              Link AM
+            </button>
+          </div>
+        </div>
+        <div
+          aria-live="polite"
+          class="exportScopeNotice hidden"
+          id="exportScopeNotice"
+          role="status"
+        ></div>
+        <div class="exportSummary">
+          <div class="spaceRow">
+            <span data-i18n="ui.availableSpace">Ruang yang Tersedia</span
+            ><b id="spaceInfo">Browser</b>
+          </div>
+          <div class="estRow">
+            <span data-i18n="ui.estimatedSize">Ukuran file (perkiraan)</span
+            ><b data-i18n="ui.dependsOnCodec" id="estSize">Tergantung codec</b>
+          </div>
+        </div>
+        <div
+          id="omsWakeLockNotice"
+          style="
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 10px;
+            margin: 8px 0;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 8px;
+            font-size: 11px;
+            color: #065f46;
+            font-weight: 600;
+          "
+        >
+          <svg
+            fill="none"
+            height="14"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.2"
+            style="flex: 0 0 auto"
+            viewbox="0 0 24 24"
+            width="14"
+          ></svg>
+          <span data-i18n="ui.keepScreenOn"
+            >Anti Layar Mati: Layar dijaga tetap aktif selama ekspor
+            berlangsung.</span
+          >
+        </div>
+        <div class="exportSettingsCard" id="videoExportSettings">
+          <h3 data-i18n="ui.videoSettings">Pengaturan Video</h3>
+          <label data-i18n="ui.resolution" for="exportRes">Resolusi</label>
+          <select id="exportRes"></select>
+          <div
+            data-i18n="ui.encoderDetect"
+            id="resolutionSupportHint"
+            style="
+              margin-top: 7px;
+              font-size: 10px;
+              color: #7d8492;
+              line-height: 1.4;
+            "
+          >
+            Mendeteksi kemampuan encoder perangkat…
+          </div>
+          <label data-i18n="ui.codecContainer">Codec / Container</label>
+          <div class="codecSeg" id="codecOptions"></div>
+          <div
+            data-i18n="ui.codecDetect"
+            id="codecSupportHint"
+            style="
+              margin-top: 7px;
+              font-size: 10px;
+              color: #7d8492;
+              line-height: 1.4;
+            "
+          >
+            Opsi disaring otomatis sesuai kemampuan browser/perangkat.
+          </div>
+          <label data-i18n="ui.exportEngine">Mesin Ekspor</label>
+          <div class="exportEngineSeg" id="exportEngineOptions">
+            <button class="active" data-engine="gpu-fast" type="button">
+              <span>GPU Fast</span
+              ><small data-i18n="ui.mainEngineHint"
+                >UTAMA • Default • Native sample → GPU</small
+              >
+            </button>
+            <button data-engine="deterministic" type="button">
+              <span data-i18n="ui.preciseStable">Stabil Presisi</span
+              ><small>LEGACY • frame-by-frame</small>
+            </button>
+            <button data-engine="hardware" type="button">
+              <span>Video HW</span><small>LEGACY • hardware pipeline</small>
+            </button>
+            <button data-engine="experimental" type="button">
+              <span data-i18n="ui.experimentalEngine">Eksperimental</span
+              ><small>LEGACY • WebCodecs pipeline</small>
+            </button>
+            <button data-engine="realtime" type="button">
+              <span data-i18n="ui.realtimeEngine">Cepat Realtime</span
+              ><small data-i18n="ui.realtimeEngineHint"
+                >LEGACY • rekam canvas</small
+              >
+            </button>
+          </div>
+          <details class="exportEngineHelp">
+            <summary data-i18n="ui.exportEngineHelp">
+              Bantuan mesin ekspor
+            </summary>
+            <div class="exportEngineNotes">
+              <div>
+                <b data-i18n="ui.exportGpuFastNote"
+                  >GPU Fast: mesin utama/default.</b
+                >
+                Sample video langsung ke GPU/WebGL lalu encoder. Jika gagal atau
+                tidak kompatibel, MotionSaku otomatis berpindah ke mesin Legacy
+                yang aman.
+              </div>
+              <div>
+                <b data-i18n="ui.exportLegacyNote">Mesin lainnya: Legacy.</b>
+                Dipertahankan untuk kompatibilitas dan pilihan manual. Fallback
+                otomatis dari GPU Fast:
+                <b data-i18n="ui.exportStableFallback"
+                  >Video HW → Stabil Presisi</b
+                >.
+              </div>
+              <div>
+                <b data-i18n="ui.preciseStable">Stabil Presisi</b>
+                Frame-by-frame paling akurat dan stabil, tetapi biasanya paling
+                lambat.
+              </div>
+              <div>
+                <b>Video HW</b> Decode, render, dan encode berjalan bertumpuk
+                dengan akselerasi hardware bila tersedia.
+              </div>
+              <div>
+                <b data-i18n="ui.experimentalEngine">Eksperimental</b> Pipeline
+                WebCodecs lama dengan decoder persisten dan persiapan frame
+                berikutnya.
+              </div>
+              <div>
+                <b data-i18n="ui.realtimeEngine">Cepat Realtime</b> Merekam
+                preview langsung; cepat, tetapi proyek berat dapat menjatuhkan
+                frame.
+              </div>
+            </div>
+          </details>
+          <label data-i18n="ui.frameRate" for="exportFps">Frame Rate</label
+          ><select id="exportFps">
+            <option>15</option>
+            <option>18</option>
+            <option>20</option>
+            <option>24</option>
+            <option>25</option>
+            <option selected="">30</option>
+            <option>48</option>
+            <option>50</option>
+            <option>60</option>
+            <option>90</option>
+            <option>120</option>
+          </select>
+          <div class="exportBitrateLabel">
+            <label
+              data-i18n="ui.videoBitrate"
+              for="qualityRange"
+              id="exportBitrateLabel"
+              >Bitrate Video</label
+            ><output aria-live="off" for="qualityRange" id="exportBitrateValue"
+              >10 Mbps</output
+            >
+          </div>
+          <input
+            aria-valuetext="10 Mbps"
+            id="qualityRange"
+            max="60"
+            min="3"
+            step="1"
+            style="width: 100%"
+            type="range"
+            value="10"
+          />
+          <div class="progress"><i id="exportProgress"></i></div>
+        </div>
+        <section
+          aria-labelledby="bundleTitle"
+          class="exportSettingsCard"
+          hidden=""
+          id="exportBundlePanel"
+        >
+          <h3 data-i18n="ui.projectBundle" id="bundleTitle">Bundel Proyek</h3>
+          <p id="bundleDescription"></p>
+          <p id="bundleDestination"></p>
+          <button
+            data-i18n="ui.saveAs"
+            hidden=""
+            id="bundleSaveAs"
+            type="button"
+          >
+            Simpan sebagai…
+          </button>
+          <p aria-live="polite" id="bundleStatus" role="status"></p>
+        </section>
+        <section class="exportSettingsCard" hidden="" id="exportPNGPanel">
+          <h3 data-i18n="ui.currentFramePng">Frame Saat Ini sebagai PNG</h3>
+          <p id="exportPNGStatus" role="status"></p>
+          <img
+            alt="Pratinjau frame PNG"
+            data-i18n-alt="ui.pngPreview"
+            hidden=""
+            id="exportPNGImage"
+          />
+          <a data-i18n="ui.downloadPNG" hidden="" id="exportPNGDownload"
+            >Unduh PNG</a
+          >
+        </section>
+      </div>
+      <div class="exportFoot">
+        <button id="doExport" type="button">Ekspor Video</button>
+      </div>
+    </section>
+    <script src="js/engine/motionsaku-assets.js"></script>
+    <script src="js/engine/motionsaku-loader.js"></script>
+    <script src="js/engine/motionsaku-engine.js"></script>
+    <script src="js/motionsaku-app.js"></script>
+  </body>
+</html>
